@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Danışman Ders Onayı | AkademikPlan</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body { background-color: #f8f9fa; }
+    .card-actions { background-color: #f1f3f5; border-top: 1px solid #e9ecef; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-dark bg-dark mb-4">
+  <div class="container">
+    <a class="navbar-brand" href="#"><i class="fas fa-user-tie me-2"></i>Danışman Ders Onay Ekranı</a>
+    <a href="/admin.html" class="btn btn-outline-light btn-sm">← Admin Paneline Dön</a>
+  </div>
+</nav>
+
+<div class="container">
+
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <h5 class="card-title mb-3">Öğrenci Sorgula</h5>
+      <div class="input-group">
+        <input type="text" id="studentIdInput" class="form-control" placeholder="Örn: 2023001" value="2023001">
+        <button class="btn btn-primary" onclick="loadStudentCourses()">
+          <i class="fas fa-search me-2"></i>Dersleri Getir
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="student-courses-area">
+    <div class="alert alert-light text-center text-muted border">
+      <i class="fas fa-arrow-up me-2"></i>Lütfen işlem yapmak istediğiniz öğrenci numarasını girip butona basınız.
+    </div>
+  </div>
+
+</div>
+
+<script>
+let allSections = []; // Tüm şubeleri burada tutacağız
+
+// Sayfa açılınca tüm şubeleri hafızaya al (Dropdown'ları doldurmak için)
+async function init() {
+    const res = await fetch('/api/sections');
+    allSections = await res.json();
+}
+init();
+
+// Öğrencinin Derslerini Ekrana Getir
+async function loadStudentCourses() {
+    const studentId = document.getElementById('studentIdInput').value;
+    if(!studentId) return alert("Lütfen numara girin!");
+
+    const area = document.getElementById('student-courses-area');
+    area.innerHTML = '<div class="text-center py-4"><div class="spinner-border text-primary"></div><p class="mt-2">Dersler yükleniyor...</p></div>';
+
+    try {
+        const res = await fetch(`/api/student/schedule/${studentId}`);
+        const courses = await res.json();
+
+        if(courses.length === 0) {
+            area.innerHTML = '<div class="alert alert-warning">Bu öğrenciye ait ders kaydı bulunamadı.</div>';
+            return;
+        }
+
+        let html = `<h5 class="mb-3 border-bottom pb-2 text-primary">Öğrenci: <strong>${studentId}</strong> - Ders Programı</h5>`;
+        
+        courses.forEach(c => {
+            // Bu dersin diğer şubelerini (alternatiflerini) bul
+            const alternatives = allSections.filter(s => s.courseId === c.courseCode && s.id !== c.sectionId);
+            
+            html += `
+            <div class="card mb-3 border-start border-4 ${c.isRetake ? 'border-danger' : 'border-primary'} shadow-sm">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="fw-bold mb-1">${c.courseName} (${c.courseCode})</h6>
+                        <span class="badge bg-secondary">Şu anki: ${c.sectionId}</span>
+                        <span class="text-muted small ms-2"><i class="far fa-clock"></i> ${c.day} ${c.start}-${c.end}</span>
+                        <span class="text-muted small ms-2"><i class="fas fa-map-marker-alt"></i> ${c.room}</span>
+                        ${c.isRetake ? '<span class="badge bg-danger ms-2">Alttan Ders</span>' : ''}
+                    </div>
+                    
+                    <div class="d-flex align-items-center bg-light p-2 rounded border">
+                        <small class="me-2 fw-bold text-muted">Şube Değiştir:</small>
+                        <select id="select-${c.sectionId}" class="form-select form-select-sm me-2" style="width: 200px;">
+                            <option value="" selected disabled>Seçiniz...</option>
+                            ${alternatives.length > 0 
+                                ? alternatives.map(alt => `<option value="${alt.id}">${alt.id} (${alt.day} ${alt.start})</option>`).join('')
+                                : '<option disabled>Başka şube yok</option>'
+                            }
+                        </select>
+                        <button class="btn btn-sm btn-success" onclick="updateSection('${studentId}', '${c.sectionId}', 'select-${c.sectionId}')">
+                            <i class="fas fa-save"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>`;
+        });
+
+        area.innerHTML = html;
+
+    } catch (error) {
+        console.error(error);
+        area.innerHTML = '<div class="alert alert-danger">Hata oluştu!</div>';
+    }
+}
+
+// Şube Değiştirme Fonksiyonu
+async function updateSection(studentId, oldSectionId, selectElementId) {
+    const selectBox = document.getElementById(selectElementId);
+    const newSectionId = selectBox.value;
+
+    if (!newSectionId) return alert("Lütfen değiştirmek istediğiniz yeni şubeyi seçiniz.");
+
+    if (confirm(`Dersi ${oldSectionId} şubesinden ${newSectionId} şubesine taşımak istiyor musunuz?`)) {
+        try {
+            const res = await fetch('/api/update-student-section', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ studentId, oldSectionId, newSectionId })
+            });
+            const result = await res.json();
+
+            if (result.success) {
+                alert("✅ " + result.message);
+                loadStudentCourses(); // Listeyi yenile ki değişiklik görünsün
+            } else {
+                alert("❌ Hata: " + result.message);
+            }
+        } catch (err) {
+            console.error(err);
+            alert("İşlem başarısız.");
+        }
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,18 @@
+[
+  { "id": "GIT-Atolye-1", "name": "Görsel İletişim Atölye 1", "capacity": 40, "type": "Studio" },
+  { "id": "GIT-Atolye-2", "name": "Görsel İletişim Atölye 2", "capacity": 40, "type": "Studio" },
+  { "id": "GIT-Atolye-3", "name": "Görsel İletişim Atölye 3", "capacity": 30, "type": "Studio" },
+  { "id": "Atolye-Cizim-2", "name": "Temel Sanat Çizim Atölyesi", "capacity": 30, "type": "Studio" },
+  { "id": "Bilgisayar-Lab-1", "name": "PC Laboratuvarı 1", "capacity": 35, "type": "Lab" },
+  { "id": "Bilgisayar-Lab-2", "name": "PC Laboratuvarı 2", "capacity": 35, "type": "Lab" },
+  { "id": "Mac-Lab", "name": "Macintosh Laboratuvarı", "capacity": 25, "type": "Lab" },
+  { "id": "Fotograf-Studyosu", "name": "Fotoğraf ve Işık Stüdyosu", "capacity": 20, "type": "Studio" },
+  { "id": "Derslik-101", "name": "Teorik Derslik 101", "capacity": 60, "type": "Classroom" },
+  { "id": "Derslik-102", "name": "Teorik Derslik 102", "capacity": 60, "type": "Classroom" },
+  { "id": "Derslik-203", "name": "Teorik Derslik 203", "capacity": 55, "type": "Classroom" },
+  { "id": "Derslik-Z01", "name": "Zemin Kat Derslik", "capacity": 50, "type": "Classroom" },
+  { "id": "Amfi-1", "name": "Merkezi Amfi 1", "capacity": 150, "type": "LectureHall" },
+  { "id": "Konferans-Salonu", "name": "Konferans Salonu", "capacity": 200, "type": "Hall" },
+  { "id": "Toplanti-Odasi", "name": "Bölüm Toplantı Odası", "capacity": 15, "type": "MeetingRoom" },
+  { "id": "Online", "name": "Uzaktan Eğitim", "capacity": 1000, "type": "Virtual" }
+]

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giriş Yap | AkademikPlan</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      padding: 2rem;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    .brand-icon {
+      font-size: 3rem;
+      color: #0d6efd;
+      margin-bottom: 1rem;
+    }
+    /* Sarı Bilgi Kutusu Stili */
+    .demo-info {
+      background-color: #fff3cd;
+      border: 1px solid #ffecb5;
+      color: #664d03;
+      font-size: 0.9em;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+    .demo-info strong { display: block; margin-bottom: 2px; }
+  </style>
+</head>
+<body>
+
+<div class="login-card text-center">
+  <div class="brand-icon"><i class="fas fa-university"></i></div>
+  <h3 class="mb-3 fw-bold">AkademikPlan</h3>
+  
+  <div class="demo-info">
+    <div class="d-flex align-items-center mb-2 border-bottom border-warning pb-2">
+      <i class="fas fa-info-circle fa-lg me-2"></i>
+      <span class="fw-bold">Test / Jüri Giriş Bilgileri</span>
+    </div>
+    <div class="mb-2">
+      <strong>👨‍🏫 Yönetici (Hoca):</strong>
+      E-posta: <code>hoca@maku.edu.tr</code><br>
+      Şifre: <code>123</code>
+    </div>
+    <div>
+      <strong>🎓 Öğrenci:</strong>
+      E-posta: <code>ogrenci@maku.edu.tr</code><br>
+      Şifre: <code>123</code>
+    </div>
+  </div>
+
+  <form action="/auth/login" method="POST">
+    <div class="form-floating mb-3 text-start">
+      <input type="text" name="username" class="form-control" id="floatingInput" placeholder="name@example.com" required>
+      <label for="floatingInput">E-posta Adresi</label>
+    </div>
+    <div class="form-floating mb-3 text-start">
+      <input type="password" name="password" class="form-control" id="floatingPassword" placeholder="Password" required>
+      <label for="floatingPassword">Şifre</label>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100 py-2 fw-bold mb-3">
+      <i class="fas fa-sign-in-alt me-2"></i>Giriş Yap
+    </button>
+  </form>
+  
+  <div class="text-center mt-3">
+    <a href="student-login.html" class="text-decoration-none small text-muted">Öğrenci Giriş Ekranına Git &rarr;</a>
+  </div>
+</div>
+
+</body>
+</html>

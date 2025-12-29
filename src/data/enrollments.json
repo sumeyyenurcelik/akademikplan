@@ -1,0 +1,122 @@
+[
+  {
+    "studentId": "2024001",
+    "sectionId": "GIT-TEMEL-TASARIM-I-A",
+    "isRetake": false
+  },
+  {
+    "studentId": "2024001",
+    "sectionId": "GIT-DESEN-I-A",
+    "isRetake": false
+  },
+  {
+    "studentId": "2024001",
+    "sectionId": "GEN-TURK-DILI-I-A",
+    "isRetake": false
+  },
+  {
+    "studentId": "2024001",
+    "sectionId": "GEN-AITT-I-A",
+    "isRetake": false
+  },
+  {
+    "studentId": "2024001",
+    "sectionId": "GEN-YD-ING-I-A",
+    "isRetake": false
+  },
+  {
+    "studentId": "2024001",
+    "sectionId": "GIT-DIJITAL-TASARIMA-GIRIS-I-A",
+    "isRetake": false
+  },
+  {
+    "studentId": "2024001",
+    "sectionId": "GIT-SANAT-KAVRAM-KURAM-A",
+    "isRetake": false
+  },
+  {
+    "studentId": "2023001",
+    "sectionId": "GIT-TEMEL-TASARIM-I-B",
+    "isRetake": true
+  },
+  {
+    "studentId": "2023001",
+    "sectionId": "GIT-GORSEL-ILETISIM-TASARIMI-I-A",
+    "isRetake": false
+  },
+  {
+    "studentId": "2023001",
+    "sectionId": "GIT-TEMEL-FOTOGRAF-A",
+    "isRetake": false
+  },
+  {
+    "studentId": "2023001",
+    "sectionId": "GIT-YENI-MEDYA-A",
+    "isRetake": false
+  },
+  {
+    "studentId": "2023001",
+    "sectionId": "GIT-LAYOUT-TASARIMI-A",
+    "isRetake": false
+  },
+  {
+    "studentId": "2023001",
+    "sectionId": "GIT-TIPOGRAFI-I-A",
+    "isRetake": false
+  },
+  {
+    "studentId": "2023001",
+    "sectionId": "GIT-GORSEL-ALGI-A",
+    "isRetake": false
+  },
+  {
+    "studentId": "2023001",
+    "sectionId": "GIT-SANAT-TARIHI-A",
+    "isRetake": false
+  },
+  {
+    "studentId": "2022001",
+    "sectionId": "GIT-GORSEL-ILETISIM-TASARIMI-III-A",
+    "isRetake": false
+  },
+  {
+    "studentId": "2022001",
+    "sectionId": "GIT-HAREKETLI-GRAFIK-TASARIM-I-A",
+    "isRetake": false
+  },
+  {
+    "studentId": "2022001",
+    "sectionId": "GIT-DIJITAL-ILLUSTRASYON-I-A",
+    "isRetake": false
+  },
+  {
+    "studentId": "2022001",
+    "sectionId": "GIT-AMBALAJ-TASARIMI-A",
+    "isRetake": false
+  },
+  {
+    "studentId": "2021001",
+    "sectionId": "GIT-BITIRME-PROJESI-I-A",
+    "isRetake": false
+  },
+  {
+    "studentId": "2021001",
+    "sectionId": "GIT-GIRISIMCILIK-A",
+    "isRetake": false
+  },
+  {
+    "studentId": "2021001",
+    "sectionId": "GIT-MASAUSTU-YAYINCILIK-A",
+    "isRetake": false
+  },
+  {
+    "studentId": "2021001",
+    "sectionId": "GIT-SOSYAL-SORUMLULUK-A",
+    "isRetake": false
+  },
+  {
+    "studentId": "2021001",
+    "sectionId": "GIT-YARATICI-DUSUNCE-A",
+    "isRetake": true
+  }
+]

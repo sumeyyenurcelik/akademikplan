@@ -1,0 +1,15 @@
+[
+  {
+    "username": "hoca@maku.edu.tr",
+    "password": "123",
+    "role": "admin",
+    "name": "Admin Hoca"
+  },
+  {
+    "username": "ogrenci@maku.edu.tr",
+    "password": "123",
+    "role": "student",
+    "name": "Mehmet Yılmaz",
+    "studentId": "2023001"
+  }
+]
